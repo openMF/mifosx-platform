@@ -42,7 +42,7 @@ services:
     container_name: fineract-activemq
     restart: always
     healthcheck:
-      test: ["CMD", "nc", "-z", "localhost", "61616"]
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/localhost/61616'"]
   # Backend service
   fineract-server:
     image: openmf/fineract:${TAG}
